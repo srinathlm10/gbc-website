@@ -122,6 +122,11 @@ export function Footer() {
                 LinkedIn
               </ExternalLink>
             </li>
+            <li>
+              <ExternalLink href={TOKENS.xUrl} className={linkClass}>
+                X
+              </ExternalLink>
+            </li>
           </ul>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Mail } from 'lucide-react';
 
-import { Instagram, Linkedin } from '@/components/BrandIcons';
+import { Instagram, Linkedin, X } from '@/components/BrandIcons';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
@@ -127,6 +127,7 @@ export default function Contact() {
   const emailResolved = !isToken(TOKENS.email);
   const instagramResolved = !isToken(TOKENS.instagramUrl);
   const linkedinResolved = !isToken(TOKENS.linkedinUrl);
+  const xResolved = !isToken(TOKENS.xUrl);
 
   return (
     <>
@@ -306,6 +307,23 @@ export default function Contact() {
                   ) : (
                     <span className="break-all text-muted-foreground">
                       {TOKENS.linkedinUrl}
+                    </span>
+                  )}
+                </li>
+                <li className="flex items-center gap-3">
+                  <X className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  {xResolved ? (
+                    <a
+                      href={TOKENS.xUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="break-all hover:text-accent"
+                    >
+                      X
+                    </a>
+                  ) : (
+                    <span className="break-all text-muted-foreground">
+                      {TOKENS.xUrl}
                     </span>
                   )}
                 </li>

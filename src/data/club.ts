@@ -45,11 +45,21 @@ export const TOKENS = {
   /* LOREM: one line, 12 to 18 words, to be finalised by the Executive Board. */
   clubTagline:
     'Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
-  /* Contact details stay as tokens on purpose. A fake address or URL is a dead
-     link waiting to ship, so these must be filled with real values by hand. */
+  /* Still a token. A fake address is a dead link waiting to ship, so this must
+     be filled with the real club address by hand before launch. */
   email: '[CLUB_EMAIL]',
-  instagramUrl: '[INSTAGRAM_URL]',
-  linkedinUrl: '[LINKEDIN_URL]',
+
+  /* Real, verified accounts. */
+  instagramUrl: 'https://www.instagram.com/grapevine.nitr/',
+  linkedinUrl:
+    'https://www.linkedin.com/company/grapevine-business-club-nit-rourkela/',
+  /*
+   * The ?s=20 the X app appends when you share a profile is a share tracking
+   * parameter. It is meaningless in a website link and only makes the URL look
+   * untidy, so it is stripped here.
+   */
+  xUrl: 'https://x.com/Grapevineclub',
+
   foundingYear: '[FOUNDING_YEAR]',
   facultyAdvisorName: 'Dr Consectetur Adipiscing',
 } as const;

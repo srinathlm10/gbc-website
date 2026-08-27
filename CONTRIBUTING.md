@@ -260,14 +260,25 @@ Still outstanding:
 | Token | Where it shows | Notes |
 |---|---|---|
 | `[CLUB_EMAIL]` | Footer, Contact page | Until filled it shows as plain text, not a link |
-| `[INSTAGRAM_URL]` | Footer, Contact, empty states | The Instagram buttons stay hidden until this is real |
-| `[LINKEDIN_URL]` | Footer, Contact | |
 | `[FOUNDING_YEAR]` | About timeline | |
 | `[XX]` `[XXX]` `[X]` | Home stats, Sponsors metrics | Delete any tile you cannot prove |
 | `[YEAR]` | About timeline | |
 
+Already filled, no action needed:
+
+| Value | Set to |
+|---|---|
+| `instagramUrl` | `instagram.com/grapevine.nitr` |
+| `linkedinUrl` | `linkedin.com/company/grapevine-business-club-nit-rourkela` |
+| `xUrl` | `x.com/Grapevineclub` |
+
 Unfilled contact tokens deliberately render as plain grey text rather than
 clickable links, so the site never ships a link that goes nowhere.
+
+**When pasting a social link, strip the tracking bits.** Sharing from the X app
+gives you something like `x.com/Grapevineclub?s=20`. The `?s=20` is share
+tracking and means nothing on a website, so drop everything from the `?`
+onwards. Instagram and Facebook add `?igsh=`, `?utm_source=` and similar.
 
 ---
 

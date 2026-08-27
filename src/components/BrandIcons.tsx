@@ -46,3 +46,29 @@ export function Linkedin(props: IconProps) {
     </svg>
   );
 }
+
+/*
+ * The X mark is the one icon here that cannot be drawn as an outline. It is a
+ * solid glyph, and stroking it produces something that reads as a stray
+ * multiplication sign rather than as the brand.
+ *
+ * Drawn filled, then inset slightly inside the 24 unit box, because a solid
+ * shape at the same nominal size as the stroked icons beside it looks visually
+ * heavier than they do. The inset evens out the apparent weight in a row.
+ *
+ * The inset is 10 percent, tuned by eye against the Instagram and LinkedIn
+ * marks at 16px. An earlier 20 percent made the X visibly the runt of the row.
+ */
+export function X(props: IconProps) {
+  return (
+    <svg
+      {...base}
+      stroke="none"
+      fill="currentColor"
+      viewBox="-1.2 -1.2 26.4 26.4"
+      {...props}
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}

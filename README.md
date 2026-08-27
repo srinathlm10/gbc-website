@@ -121,8 +121,9 @@ site cannot ship a link pointing at a literal bracket string.
    token.
 2. **Search the repository for `ipsum`.** Every result is a paragraph nobody has
    written yet. Must be empty.
-3. Fill `TOKENS` in `src/data/club.ts`: club email, Instagram, LinkedIn,
-   founding year, tagline, faculty advisor.
+3. Fill the remaining `TOKENS` in `src/data/club.ts`: club email, founding year,
+   tagline, faculty advisor. The Instagram, LinkedIn and X addresses are already
+   set to the club's real accounts.
 4. Replace or delete the stats on the Home page and the metrics on the Sponsors
    page. Delete any figure the club cannot substantiate. Do not guess.
 5. Replace the meta description in `index.html` and in `src/components/SEO.tsx`
@@ -171,6 +172,60 @@ Specific decisions worth not undoing:
 
 Dark mode is deliberately not built. `darkMode` is disabled in the Tailwind
 config so it cannot be half implemented by accident.
+
+---
+
+## Code splitting
+
+Every route except the homepage is loaded on demand. The homepage no longer
+ships the contact form's validation libraries, the gallery lightbox or the
+archive filtering before it can render.
+
+| | Initial JS | Gzipped |
+|---|---|---|
+| Single bundle | 591,677 | 183,219 |
+| Split by route | 420,627 | **135,924** |
+
+That is 47KB gzipped off the first load, a 25 percent reduction, which is the
+difference that matters on campus wifi.
+
+**Home is intentionally not lazy.** It is a normal import in
+`src/App.tsx`. Making it lazy would add a second round trip to the page most
+visitors land on: fetch the shell, then fetch the homepage. Splitting the page
+nobody has to wait for is not a saving.
+
+### Two things that were tried and rejected
+
+**`LazyMotion` for framer-motion.** framer-motion is 40KB gzipped, roughly a
+third of the initial download, for one fade-up. Moving it behind `LazyMotion`
+saved 23KB of that. It was reverted, because of how it fails: with the feature
+set arriving as a runtime chunk, a fetch that does not return valid JavaScript
+throws, and since every `Section` is wrapped, **the entire page renders blank**.
+Verified by deleting the chunk: zero text, zero sections, no navigation.
+
+That is not hypothetical here. `public/_redirects` sends unmatched paths to
+`index.html` with status 200, so a missing asset returns an HTML page rather
+than a 404, which is exactly the input that breaks the import. A visitor holding
+a stale `index.html` after a redeploy can hit it. Trading a blank site for 23KB
+on a decorative animation is a bad deal.
+
+**Splitting individual components.** Route level is the right granularity.
+Dozens of tiny chunks cost more in requests than they save in bytes.
+
+### The error boundary is not optional
+
+`src/components/RouteErrorBoundary.tsx` exists because code splitting
+introduces a failure mode that a single bundle does not have: a chunk that
+cannot be fetched. Same cause as above, most often a browser holding the
+previous `index.html` after a deploy.
+
+Without the boundary, a failed chunk unmounts the whole app and the site goes
+blank. With it, the navigation and footer stay put and the visitor is offered
+a reload, which is the fix that actually works. Both behaviours were verified
+by deleting a route chunk and loading the site.
+
+**If you remove the lazy imports, remove the boundary too. If you add a lazy
+route, it is already covered.**
 
 ---
 

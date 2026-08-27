@@ -13,6 +13,27 @@ import { cn } from '@/lib/utils';
  *
  * There is deliberately a single shared variant. Sprinkling different motion
  * per section is how a site starts to feel busy.
+ *
+ * WHY THE FULL `motion` IMPORT AND NOT LazyMotion
+ *
+ * LazyMotion plus `m` would move roughly 23KB gzipped of framer-motion out of
+ * the initial download. That was built and measured, and then reverted, because
+ * of how it fails.
+ *
+ * With LazyMotion the feature set arrives as its own chunk fetched at runtime.
+ * If that fetch does not return valid JavaScript the subtree throws, and since
+ * every Section is wrapped, the entire page renders blank. Not degraded, blank:
+ * zero text, zero sections. This was verified by deleting the chunk and loading
+ * the site.
+ *
+ * That failure is not hypothetical on Netlify. The SPA redirect, /* to
+ * /index.html with status 200, means a missing asset returns an HTML page
+ * rather than a 404, which is exactly the input that breaks the import. A
+ * visitor holding a stale index.html after a redeploy can hit it.
+ *
+ * Trading a whole site blank screen for 23KB on a decorative fade is a bad
+ * deal. The animation stays bundled, where it cannot fail independently of the
+ * code that renders the content.
  */
 
 const fadeUp = {
@@ -54,12 +75,30 @@ export function Section({
     <div className={cn('container', containerClassName)}>{children}</div>
   );
 
+  const classes = cn(
+    compact ? 'py-12 md:py-16' : 'py-16 md:py-20 lg:py-24',
+    className,
+  );
+
+  /*
+   * Reduced motion skips the animation machinery entirely rather than
+   * animating with a zero duration, so nothing is downloaded for a user who
+   * has asked not to see movement.
+   */
+  if (shouldReduceMotion) {
+    return (
+      <section id={id} className={classes}>
+        {content}
+      </section>
+    );
+  }
+
   return (
     <motion.section
       id={id}
-      className={cn(compact ? 'py-12 md:py-16' : 'py-16 md:py-20 lg:py-24', className)}
-      initial={shouldReduceMotion ? undefined : 'hidden'}
-      whileInView={shouldReduceMotion ? undefined : 'visible'}
+      className={classes}
+      initial="hidden"
+      whileInView="visible"
       viewport={{ once: true, amount: 0.15 }}
       variants={fadeUp}
     >
