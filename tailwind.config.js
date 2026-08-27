@@ -9,6 +9,16 @@ export default {
       screens: { '2xl': '1280px' },
     },
     extend: {
+      screens: {
+        /*
+         * Tailwind starts at sm:640px, which leaves a wide gap between a
+         * 320px phone and a 640px one. xs covers the large-phone band where
+         * a two column grid starts to earn its place.
+         */
+        xs: '420px',
+        /* Targets tall narrow phones for hero height adjustments. */
+        'h-sm': { raw: '(min-height: 700px)' },
+      },
       colors: {
         // All values come from CSS custom properties in src/index.css.
         // Rebranding is a two line change: edit --accent and --accent-foreground there.

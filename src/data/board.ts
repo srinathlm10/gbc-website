@@ -54,13 +54,17 @@ export const boardMembers: BoardMember[] = [
   /* Session 2025-26, current                                          */
   /* ---------------------------------------------------------------- */
 
-  /* Office bearers. [PLACEHOLDER: confirm the actual roles with the club.] */
+  /*
+   * NAMES ARE LOREM IPSUM. Every person below is a placeholder. Roles and
+   * batches are structural rather than invented, but still confirm the actual
+   * office bearer titles with the club before launch.
+   */
   {
     id: 'bm-2526-01',
-    name: '[MEMBER NAME]',
+    name: 'Lorem Ipsum',
     role: 'President',
     vertical: null,
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -69,10 +73,10 @@ export const boardMembers: BoardMember[] = [
   },
   {
     id: 'bm-2526-02',
-    name: '[MEMBER NAME]',
+    name: 'Dolor Amet',
     role: 'Vice President',
     vertical: null,
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -81,10 +85,10 @@ export const boardMembers: BoardMember[] = [
   },
   {
     id: 'bm-2526-03',
-    name: '[MEMBER NAME]',
+    name: 'Consectetur Elit',
     role: 'General Secretary',
     vertical: null,
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -93,10 +97,10 @@ export const boardMembers: BoardMember[] = [
   },
   {
     id: 'bm-2526-04',
-    name: '[MEMBER NAME]',
+    name: 'Adipiscing Sed',
     role: 'Treasurer',
     vertical: null,
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -107,10 +111,10 @@ export const boardMembers: BoardMember[] = [
   /* Vertical heads. Remove any vertical the club does not actually run. */
   {
     id: 'bm-2526-05',
-    name: '[MEMBER NAME]',
+    name: 'Eiusmod Tempor',
     role: 'Sponsorship Head',
     vertical: 'sponsorship',
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -119,10 +123,10 @@ export const boardMembers: BoardMember[] = [
   },
   {
     id: 'bm-2526-06',
-    name: '[MEMBER NAME]',
+    name: 'Incididunt Labore',
     role: 'Events Head',
     vertical: 'events',
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -131,10 +135,10 @@ export const boardMembers: BoardMember[] = [
   },
   {
     id: 'bm-2526-07',
-    name: '[MEMBER NAME]',
+    name: 'Dolore Magna',
     role: 'Content Head',
     vertical: 'content',
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -143,10 +147,10 @@ export const boardMembers: BoardMember[] = [
   },
   {
     id: 'bm-2526-08',
-    name: '[MEMBER NAME]',
+    name: 'Aliqua Enim',
     role: 'Design Head',
     vertical: 'design',
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -155,10 +159,10 @@ export const boardMembers: BoardMember[] = [
   },
   {
     id: 'bm-2526-09',
-    name: '[MEMBER NAME]',
+    name: 'Veniam Quis',
     role: 'Operations Head',
     vertical: 'operations',
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -167,10 +171,10 @@ export const boardMembers: BoardMember[] = [
   },
   {
     id: 'bm-2526-10',
-    name: '[MEMBER NAME]',
+    name: 'Nostrud Ullamco',
     role: 'Technology Head',
     vertical: 'technology',
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2025-27',
     photo: null,
     linkedin: null,
     academicYear: '2025-26',
@@ -184,10 +188,10 @@ export const boardMembers: BoardMember[] = [
 
   {
     id: 'bm-2425-01',
-    name: '[MEMBER NAME]',
+    name: 'Laboris Aliquip',
     role: 'President',
     vertical: null,
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2024-26',
     photo: null,
     linkedin: null,
     academicYear: '2024-25',
@@ -196,10 +200,10 @@ export const boardMembers: BoardMember[] = [
   },
   {
     id: 'bm-2425-02',
-    name: '[MEMBER NAME]',
+    name: 'Commodo Consequat',
     role: 'Vice President',
     vertical: null,
-    batch: 'MBA [BATCH]',
+    batch: 'MBA 2024-26',
     photo: null,
     linkedin: null,
     academicYear: '2024-25',

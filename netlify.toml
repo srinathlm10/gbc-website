@@ -1,0 +1,35 @@
+# Netlify build configuration for the Grapevine website.
+#
+# The site is fully static. There are no functions, no environment variables
+# and no backend of any kind. Netlify builds the Vite bundle and serves dist.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Pin the major Node version so a Netlify default bump cannot change the
+  # build out from under us.
+  NODE_VERSION = "20"
+
+# SPA fallback. This duplicates public/_redirects on purpose: the file is the
+# portable version, this block is the one Netlify reads first. Keeping both
+# means neither can be deleted by accident and silently break deep links.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Vite fingerprints every filename in assets, so those files can be cached
+# forever. A content change produces a new filename rather than a stale hit.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

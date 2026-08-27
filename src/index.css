@@ -57,7 +57,12 @@
 
   html {
     scroll-behavior: smooth;
+    /*
+     * Stop iOS Safari inflating body text when a phone is turned landscape.
+     * The webkit prefix covers older iOS, the standard property covers the rest.
+     */
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -99,5 +104,31 @@
   .masonry > * {
     break-inside: avoid;
     margin-bottom: 1rem;
+  }
+}
+
+@layer utilities {
+  /*
+   * Horizontal scroller for filter rows on narrow screens. The row scrolls
+   * rather than wrapping into a tall stack that pushes content off screen.
+   * The scrollbar itself is hidden because the row is short and obviously
+   * swipeable, and a visible bar under three pills looks broken.
+   */
+  .scroll-row {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /*
+   * Anything that cannot shrink below its content width, such as a wide table
+   * or a code block, goes inside one of these so the page body never scrolls
+   * sideways on a phone.
+   */
+  .overflow-guard {
+    @apply w-full overflow-x-auto;
   }
 }

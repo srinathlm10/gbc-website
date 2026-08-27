@@ -1,0 +1,4 @@
+# SPA fallback. Every route is served by index.html so a deep link such as
+# /archive/gallery works on a hard refresh instead of returning a 404.
+# React Router then reads the path on the client.
+/*  /index.html  200

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Netlify form detection</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <!--
+      WHY THIS FILE EXISTS
+
+      Netlify detects forms by parsing the HTML it finds in the publish
+      directory at build time. This is a Vite single page app, so the real
+      contact form in src/pages/Contact.tsx does not exist as markup until
+      React renders it in the browser, long after the build has finished.
+      Netlify would therefore never see it and every submission would 404.
+
+      This file is a static copy of that form, shipped purely so the build
+      time parser finds it and registers a form named "contact". Nobody
+      visits this page. The live form posts to it by name.
+
+      KEEP IN SYNC: if you add, remove or rename a field in
+      src/pages/Contact.tsx, make the identical change here. A field that is
+      missing from this file will be silently dropped from the submission.
+
+      The field names below match the payload built in the onSubmit handler
+      in Contact.tsx.
+    -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="category" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

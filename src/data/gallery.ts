@@ -39,22 +39,22 @@ import type { GalleryImage } from '@/types';
 
 export const galleryImages: GalleryImage[] = [
   /* Speaker session, 2025-26 */
-  { id: 'gal-001', eventId: 'ev-2025-02', src: null, caption: '[PHOTO CAPTION]' },
-  { id: 'gal-002', eventId: 'ev-2025-02', src: null, caption: '[PHOTO CAPTION]' },
-  { id: 'gal-003', eventId: 'ev-2025-02', src: null, caption: '[PHOTO CAPTION]' },
+  { id: 'gal-001', eventId: 'ev-2025-02', src: null, caption: 'Lorem ipsum dolor sit amet during the opening remarks' },
+  { id: 'gal-002', eventId: 'ev-2025-02', src: null, caption: 'Consectetur adipiscing elit as the session got under way' },
+  { id: 'gal-003', eventId: 'ev-2025-02', src: null, caption: 'Sed do eiusmod tempor incididunt ut labore' },
 
   /* Case competition, 2025-26 */
-  { id: 'gal-004', eventId: 'ev-2025-01', src: null, caption: '[PHOTO CAPTION]' },
-  { id: 'gal-005', eventId: 'ev-2025-01', src: null, caption: '[PHOTO CAPTION]' },
-  { id: 'gal-006', eventId: 'ev-2025-01', src: null, caption: '[PHOTO CAPTION]' },
-  { id: 'gal-007', eventId: 'ev-2025-01', src: null, caption: '[PHOTO CAPTION]' },
+  { id: 'gal-004', eventId: 'ev-2025-01', src: null, caption: 'Ut enim ad minim veniam quis nostrud' },
+  { id: 'gal-005', eventId: 'ev-2025-01', src: null, caption: 'Exercitation ullamco laboris nisi ut aliquip' },
+  { id: 'gal-006', eventId: 'ev-2025-01', src: null, caption: 'Ex ea commodo consequat duis aute irure' },
+  { id: 'gal-007', eventId: 'ev-2025-01', src: null, caption: 'Dolor in reprehenderit in voluptate velit' },
 
   /* Workshop, 2024-25 */
-  { id: 'gal-008', eventId: 'ev-2024-02', src: null, caption: '[PHOTO CAPTION]' },
-  { id: 'gal-009', eventId: 'ev-2024-02', src: null, caption: '[PHOTO CAPTION]' },
-  { id: 'gal-010', eventId: 'ev-2024-02', src: null, caption: '[PHOTO CAPTION]' },
+  { id: 'gal-008', eventId: 'ev-2024-02', src: null, caption: 'Esse cillum dolore eu fugiat nulla pariatur' },
+  { id: 'gal-009', eventId: 'ev-2024-02', src: null, caption: 'Excepteur sint occaecat cupidatat non proident' },
+  { id: 'gal-010', eventId: 'ev-2024-02', src: null, caption: 'Sunt in culpa qui officia deserunt mollit' },
 
   /* Panel discussion, 2024-25 */
-  { id: 'gal-011', eventId: 'ev-2024-01', src: null, caption: '[PHOTO CAPTION]' },
-  { id: 'gal-012', eventId: 'ev-2024-01', src: null, caption: '[PHOTO CAPTION]' },
+  { id: 'gal-011', eventId: 'ev-2024-01', src: null, caption: 'Anim id est laborum sed ut perspiciatis' },
+  { id: 'gal-012', eventId: 'ev-2024-01', src: null, caption: 'Unde omnis iste natus error sit voluptatem' },
 ];

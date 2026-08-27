@@ -42,6 +42,15 @@ interface ImagePlaceholderProps {
   className?: string;
   /** Rounding and other visual treatment applied to both states. */
   imageClassName?: string;
+  /**
+   * For images that sit BEHIND other content, such as the hero background.
+   *
+   * Renders the neutral block and the icon but not the label text, because a
+   * centred caption underneath a headline collides with it and reads as a
+   * rendering fault. The label is still exposed to screen readers, and once a
+   * real photograph is supplied this prop changes nothing at all.
+   */
+  decorative?: boolean;
 }
 
 export function ImagePlaceholder({
@@ -50,6 +59,7 @@ export function ImagePlaceholder({
   src = null,
   className,
   imageClassName,
+  decorative = false,
 }: ImagePlaceholderProps) {
   if (src) {
     return (
@@ -79,10 +89,18 @@ export function ImagePlaceholder({
         imageClassName,
       )}
     >
-      <ImageIcon className="h-5 w-5 shrink-0 text-muted-foreground/70" aria-hidden="true" />
-      <span className="max-w-[36ch] text-[11px] font-medium uppercase leading-tight tracking-[0.12em] text-muted-foreground/80">
-        {label}
-      </span>
+      <ImageIcon
+        className={cn(
+          'h-5 w-5 shrink-0 text-muted-foreground/70',
+          decorative && 'opacity-40',
+        )}
+        aria-hidden="true"
+      />
+      {!decorative && (
+        <span className="max-w-[36ch] text-[11px] font-medium uppercase leading-tight tracking-[0.12em] text-muted-foreground/80">
+          {label}
+        </span>
+      )}
     </div>
   );
 }

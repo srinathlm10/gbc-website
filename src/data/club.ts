@@ -22,8 +22,17 @@
  * StatCounter component renders an unresolved [XX] token as is, on purpose,
  * so an unfilled stat is impossible to miss during review.
  *
- * BEFORE LAUNCH: search this whole repository for the character [ and confirm
- * there are no results left outside of code. That is the launch checklist.
+ * PROSE IS CURRENTLY LOREM IPSUM. Every paragraph, summary and description on
+ * the site is placeholder Latin, there so the layout can be reviewed with
+ * realistic text volume. Numbers, years, emails and URLs were deliberately NOT
+ * filled with fake values, because a plausible looking wrong number is far more
+ * dangerous than obviously fake Latin.
+ *
+ * BEFORE LAUNCH, two greps, both must come back empty:
+ *
+ *   1. Search the repository for  ipsum   to find unwritten prose.
+ *   2. Search the repository for  [        to find unfilled tokens,
+ *      then confirm there are no results left outside of code.
  */
 
 import type { Vertical } from '@/types';
@@ -33,12 +42,16 @@ import type { Vertical } from '@/types';
 /* ------------------------------------------------------------------ */
 
 export const TOKENS = {
-  clubTagline: '[CLUB_TAGLINE]',
+  /* LOREM: one line, 12 to 18 words, to be finalised by the Executive Board. */
+  clubTagline:
+    'Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+  /* Contact details stay as tokens on purpose. A fake address or URL is a dead
+     link waiting to ship, so these must be filled with real values by hand. */
   email: '[CLUB_EMAIL]',
   instagramUrl: '[INSTAGRAM_URL]',
   linkedinUrl: '[LINKEDIN_URL]',
   foundingYear: '[FOUNDING_YEAR]',
-  facultyAdvisorName: '[FACULTY_ADVISOR_NAME]',
+  facultyAdvisorName: 'Dr Consectetur Adipiscing',
 } as const;
 
 /*
@@ -119,10 +132,18 @@ export const WHAT_WE_DO: { icon: string; title: string; body: string }[] = [
 /* About page: Who We Are                                              */
 /* ------------------------------------------------------------------ */
 
+/*
+ * LOREM. Paragraph one keeps its real opening sentence, because that line is
+ * factual and already correct. Everything after it is placeholder Latin.
+ *
+ *   Paragraph 1: the club origin and purpose.
+ *   Paragraph 2: what the club does across a session, and who it is for.
+ *   Paragraph 3: what the club aims to build for its members.
+ */
 export const WHO_WE_ARE: string[] = [
-  'Grapevine is the business and management club of the School of Management, NIT Rourkela. [PLACEHOLDER: two to three sentences on the club origin and purpose, to be provided by the Executive Board.]',
-  '[PLACEHOLDER: what the club does across a typical academic session, the kinds of activities it runs, and who it is for.]',
-  '[PLACEHOLDER: what the club aims to build for its members and the wider student body.]',
+  'Grapevine is the business and management club of the School of Management, NIT Rourkela. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+  'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.',
+  'Eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.',
 ];
 
 /* ------------------------------------------------------------------ */
@@ -204,39 +225,43 @@ export const VERTICALS: { id: Vertical; name: string; description: string }[] = 
  */
 export const TIMELINE: { year: string; title: string; description: string }[] = [
   {
+    /* Years stay as tokens. A wrong founding year is the kind of error that
+       survives review precisely because it looks like a real answer. */
     year: TOKENS.foundingYear,
     title: 'Grapevine founded',
     description:
-      'Grapevine founded at the School of Management, NIT Rourkela. [PLACEHOLDER]',
+      'Grapevine founded at the School of Management, NIT Rourkela. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
   },
   {
     year: '[YEAR]',
-    title: '[PLACEHOLDER MILESTONE]',
-    description: '[PLACEHOLDER: one or two lines on what happened this year.]',
+    title: 'Dolore Magna Aliqua',
+    description:
+      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
   },
   {
     year: '[YEAR]',
-    title: '[PLACEHOLDER MILESTONE]',
-    description: '[PLACEHOLDER: one or two lines on what happened this year.]',
+    title: 'Voluptate Velit Esse',
+    description:
+      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
   },
 ];
 
 /* Shown instead of the timeline when TIMELINE has fewer than three entries. */
 export const TIMELINE_FALLBACK =
-  '[PLACEHOLDER: a short paragraph covering the club history so far, to be used until there are at least three verified milestones worth listing.]';
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
 
 /* ------------------------------------------------------------------ */
 /* About page: Where We Sit                                            */
 /* ------------------------------------------------------------------ */
 
 export const AFFILIATION =
-  'Grapevine operates under the School of Management, NIT Rourkela. [PLACEHOLDER: one or two lines on the school and the standing of the club within it, plus faculty advisor mention if applicable: ' +
+  'Grapevine operates under the School of Management, NIT Rourkela. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. The club is guided by ' +
   TOKENS.facultyAdvisorName +
-  '.]';
+  ', quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
 
 /* ------------------------------------------------------------------ */
 /* Contact page                                                        */
 /* ------------------------------------------------------------------ */
 
 export const MEMBERSHIP_NOTE =
-  'Recruitment opens at the start of each academic session and is announced through our Instagram and on campus. [PLACEHOLDER: adjust to match the actual process the club follows.]';
+  'Recruitment opens at the start of each academic session and is announced through our Instagram and on campus. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';

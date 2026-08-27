@@ -9,6 +9,13 @@
  *   status: 'completed'  shows on /archive
  *   status: 'cancelled'  shows nowhere
  *
+ * ALL PROSE BELOW IS LOREM IPSUM. Titles, venues, summaries and recaps are
+ * placeholder Latin so the cards and detail pages can be reviewed at realistic
+ * text volume. Dates are real ISO dates because the sorting and the year
+ * filters need to actually work. Participant counts are left null rather than
+ * invented, because a fabricated headcount is the kind of number that survives
+ * review and ships.
+ *
  * HOW TO ADD A NEW EVENT
  *
  * Copy the worked example below, paste it into the events array, and edit it.
@@ -87,7 +94,7 @@ export const events: Event[] = [
 
   {
     id: 'ev-2025-02',
-    title: '[EVENT TITLE: speaker session]',
+    title: 'Consectetur Adipiscing Elit',
     slug: 'placeholder-speaker-session-2025',
     status: 'completed',
     type: 'speaker_session',
@@ -96,15 +103,15 @@ export const events: Event[] = [
     startDate: '2025-10-18',
     endDate: null,
     time: '5:00 PM to 6:30 PM',
-    venue: '[VENUE]',
+    venue: 'Seminar Hall, Ullamco Laboris',
     coverImage: null,
     summary:
-      'A practitioner walked the cohort through how real business decisions get made under uncertainty.',
+      'Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore magna.',
     description: [],
     recap: [
-      '[PLACEHOLDER RECAP PARAGRAPH 1: what the session covered and who attended.]',
-      '[PLACEHOLDER RECAP PARAGRAPH 2: the main themes the speaker returned to.]',
-      '[PLACEHOLDER RECAP PARAGRAPH 3: what the audience took away, and how the discussion closed.]',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+      'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
     ],
     registrationUrl: null,
     registrationDeadline: null,
@@ -119,7 +126,7 @@ export const events: Event[] = [
   },
   {
     id: 'ev-2025-01',
-    title: '[EVENT TITLE: case competition]',
+    title: 'Dolore Magna Aliqua Case Challenge',
     slug: 'placeholder-case-competition-2025',
     status: 'completed',
     type: 'competition',
@@ -128,14 +135,14 @@ export const events: Event[] = [
     startDate: '2025-09-06',
     endDate: '2025-09-07',
     time: '9:00 AM onwards',
-    venue: '[VENUE]',
+    venue: 'Lecture Complex, Nostrud Exercitation',
     coverImage: null,
     summary:
-      'Teams worked a live business problem across two rounds and defended their recommendations to a panel.',
+      'Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip commodo consequat.',
     description: [],
     recap: [
-      '[PLACEHOLDER RECAP PARAGRAPH 1: the problem statement and the format of the rounds.]',
-      '[PLACEHOLDER RECAP PARAGRAPH 2: how the teams approached it and what the judges looked for.]',
+      'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.',
+      'Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio, nam libero tempore cum soluta nobis est eligendi optio.',
     ],
     registrationUrl: null,
     registrationDeadline: null,
@@ -144,9 +151,9 @@ export const events: Event[] = [
     agenda: [],
     prizes: [],
     winners: [
-      { position: 1, name: '[WINNING TEAM]', detail: '[TEAM MEMBERS]' },
-      { position: 2, name: '[RUNNER UP TEAM]', detail: '[TEAM MEMBERS]' },
-      { position: 3, name: '[THIRD PLACE TEAM]', detail: '[TEAM MEMBERS]' },
+      { position: 1, name: 'Team Voluptatem', detail: 'Accusantium Doloremque, Laudantium Totam' },
+      { position: 2, name: 'Team Perspiciatis', detail: 'Inventore Veritatis, Architecto Beatae' },
+      { position: 3, name: 'Team Consequuntur', detail: 'Magni Dolores, Ratione Sequi' },
     ],
     resourceUrl: null,
     sponsorIds: [],
@@ -159,7 +166,7 @@ export const events: Event[] = [
 
   {
     id: 'ev-2024-02',
-    title: '[EVENT TITLE: workshop]',
+    title: 'Exercitation Ullamco Laboris',
     slug: 'placeholder-workshop-2024',
     status: 'completed',
     type: 'workshop',
@@ -168,23 +175,23 @@ export const events: Event[] = [
     startDate: '2025-02-21',
     endDate: null,
     time: '2:00 PM to 5:00 PM',
-    venue: '[VENUE]',
+    venue: 'Computer Lab, Tempor Incididunt',
     coverImage: null,
     summary:
-      'A hands-on afternoon building practical capability in a tool the cohort uses every week.',
+      'Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim.',
     description: [],
     recap: [
-      '[PLACEHOLDER RECAP PARAGRAPH 1: what was taught and how the session was structured.]',
-      '[PLACEHOLDER RECAP PARAGRAPH 2: what participants built or practised during the workshop.]',
+      'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.',
+      'Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.',
     ],
     registrationUrl: null,
     registrationDeadline: null,
     participantCount: null,
     speakerIds: ['sp-02'],
     agenda: [
-      { time: '2:00 PM', activity: '[PLACEHOLDER AGENDA ITEM]' },
-      { time: '3:15 PM', activity: '[PLACEHOLDER AGENDA ITEM]' },
-      { time: '4:30 PM', activity: '[PLACEHOLDER AGENDA ITEM]' },
+      { time: '2:00 PM', activity: 'Lorem ipsum dolor sit amet' },
+      { time: '3:15 PM', activity: 'Consectetur adipiscing elit sed do eiusmod' },
+      { time: '4:30 PM', activity: 'Tempor incididunt ut labore et dolore' },
     ],
     prizes: [],
     winners: [],
@@ -194,7 +201,7 @@ export const events: Event[] = [
   },
   {
     id: 'ev-2024-01',
-    title: '[EVENT TITLE: panel discussion]',
+    title: 'Voluptate Velit Esse Panel',
     slug: 'placeholder-panel-2024',
     status: 'completed',
     type: 'panel',
@@ -203,14 +210,14 @@ export const events: Event[] = [
     startDate: '2024-11-09',
     endDate: null,
     time: '6:00 PM to 7:30 PM',
-    venue: '[VENUE]',
+    venue: 'Auditorium, Commodo Consequat',
     coverImage: null,
     summary:
-      'Three practitioners disagreed productively about where the industry is heading over the next decade.',
+      'Duis aute irure dolor in reprehenderit voluptate velit esse cillum dolore eu fugiat nulla.',
     description: [],
     recap: [
-      '[PLACEHOLDER RECAP PARAGRAPH 1: the question the panel was convened around.]',
-      '[PLACEHOLDER RECAP PARAGRAPH 2: where the panellists diverged and what that revealed.]',
+      'Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.',
+      'Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.',
     ],
     registrationUrl: null,
     registrationDeadline: null,

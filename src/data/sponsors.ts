@@ -45,9 +45,14 @@ export const sponsors: Sponsor[] = [];
 /* Sponsors page: Why Partner With Us                                  */
 /* ------------------------------------------------------------------ */
 
+/*
+ * LOREM.
+ *   Paragraph 1: who the audience is, the size and profile of the cohort.
+ *   Paragraph 2: what a partner gets across a session, and how the club works.
+ */
 export const WHY_PARTNER: string[] = [
-  '[PLACEHOLDER PARAGRAPH 1: who the audience is, the size and profile of the cohort, and why a partner should care about reaching it.]',
-  '[PLACEHOLDER PARAGRAPH 2: what associating with Grapevine gives a partner across an academic session, and how the club works with partners in practice.]',
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+  'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
 ];
 
 /*
@@ -73,7 +78,7 @@ export const PARTNER_BENEFITS: string[] = [
   'Speaking or session slots at relevant events',
   'Mentions across our social media and communication channels',
   'Direct access to an MBA cohort at a national institute',
-  '[PLACEHOLDER: add or remove per what the club can actually deliver.]',
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor',
 ];
 
 /* ------------------------------------------------------------------ */
@@ -87,18 +92,22 @@ export const PARTNER_BENEFITS: string[] = [
 export const PARTNERSHIP_TIERS: { name: string; description: string }[] = [
   {
     name: 'Title Partner',
-    description: '[PLACEHOLDER: what this tier includes, and what it costs or requires.]',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
   },
   {
     name: 'Event Partner',
-    description: '[PLACEHOLDER: what this tier includes, and what it costs or requires.]',
+    description:
+      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
   },
   {
     name: 'Knowledge Partner',
-    description: '[PLACEHOLDER: what this tier includes, and what it costs or requires.]',
+    description:
+      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
   },
   {
     name: 'Media Partner',
-    description: '[PLACEHOLDER: what this tier includes, and what it costs or requires.]',
+    description:
+      'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
   },
 ];

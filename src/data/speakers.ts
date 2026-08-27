@@ -29,28 +29,32 @@
 
 import type { Speaker } from '@/types';
 
+/*
+ * LOREM. These are placeholder people, not real speakers. Replace all three
+ * before launch. linkedin stays null so no card links anywhere real.
+ */
 export const speakers: Speaker[] = [
   {
     id: 'sp-01',
-    name: '[SPEAKER NAME]',
-    designation: '[DESIGNATION]',
-    company: '[COMPANY]',
+    name: 'Lorem Ipsum',
+    designation: 'Vice President, Consectetur',
+    company: 'Adipiscing Elit Industries',
     photo: null,
     linkedin: null,
   },
   {
     id: 'sp-02',
-    name: '[SPEAKER NAME]',
-    designation: '[DESIGNATION]',
-    company: '[COMPANY]',
+    name: 'Dolor Sit Amet',
+    designation: 'Head of Tempor Incididunt',
+    company: 'Labore Dolore Group',
     photo: null,
     linkedin: null,
   },
   {
     id: 'sp-03',
-    name: '[SPEAKER NAME]',
-    designation: '[DESIGNATION]',
-    company: '[COMPANY]',
+    name: 'Magna Aliqua',
+    designation: 'Director, Exercitation',
+    company: 'Ullamco Laboris Limited',
     photo: null,
     linkedin: null,
   },

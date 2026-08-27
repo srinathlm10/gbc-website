@@ -1,6 +1,25 @@
-import { PageHeader } from '@/components/PageHeader';
+import { Navigate, useParams } from 'react-router-dom';
 
-/* STAGE 1 STUB. Real content lands in a later stage. */
+import { EventDetailView } from '@/components/EventDetailView';
+import { getEventBySlug } from '@/lib/selectors';
+
+/*
+ * /archive/:slug
+ *
+ * The mirror of EventDetail. An event that has not happened yet redirects
+ * forward to its live events page instead of showing an empty recap.
+ */
 export default function ArchiveDetail() {
-  return <PageHeader title="Archive Detail" subtitle="Stage 1 stub." />;
+  const { slug } = useParams<{ slug: string }>();
+  const event = slug ? getEventBySlug(slug) : undefined;
+
+  if (!event) return <Navigate to="/404" replace />;
+
+  if (event.status === 'upcoming') {
+    return <Navigate to={'/events/' + event.slug} replace />;
+  }
+
+  if (event.status === 'cancelled') return <Navigate to="/404" replace />;
+
+  return <EventDetailView event={event} />;
 }

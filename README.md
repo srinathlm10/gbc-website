@@ -1,32 +1,203 @@
-# React + TypeScript + Vite
+# Grapevine
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The website of Grapevine, the business and management club of the School of
+Management, NIT Rourkela.
 
-Currently, two official plugins are available:
+Editing content? You want **[CONTRIBUTING.md](./CONTRIBUTING.md)**, not this
+file. It covers adding events, board members and photographs without touching
+any code.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| | |
+|---|---|
+| Framework | React 18 + TypeScript |
+| Build | Vite |
+| Styling | Tailwind CSS |
+| Components | shadcn/ui on Radix primitives |
+| Routing | react-router-dom v6 |
+| Icons | lucide-react |
+| Forms | react-hook-form + zod |
+| Animation | framer-motion |
+| Hosting | Netlify |
 
-## Expanding the Oxlint configuration
+**Fully static.** No backend, no database, no authentication, no admin panel.
+All content is typed TypeScript in `src/data/`. The only network call the site
+ever makes is the contact form posting to Netlify Forms.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+No browser storage is used anywhere. No `localStorage`, no `sessionStorage`.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+---
+
+## Local setup
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Other commands:
+
+```bash
+npm run build      # typecheck, then production build into dist/
+npm run preview    # serve the built dist/ locally
+npm run lint
+```
+
+---
+
+## Project structure
+
+```
+src/
+  data/           ← ALL CONTENT LIVES HERE. Start here.
+    club.ts         club metadata, stats, objectives, verticals, timeline, tokens
+    events.ts       every event, past and upcoming, in one array
+    speakers.ts     speakers, referenced by id from events
+    board.ts        every board member, every session
+    sponsors.ts     sponsors (currently empty) plus tiers and benefits
+    gallery.ts      photographs, each tied to an event
+
+  types/index.ts  the shape of every content object. Change here first.
+
+  lib/
+    selectors.ts    every read of the data files. Components never filter inline.
+    utils.ts        cn(), date formatting, isToken()
+
+  components/
+    ui/             shadcn primitives
+    *.tsx           site components (EventCard, ImagePlaceholder, Lightbox, ...)
+
+  pages/          one file per route
+
+public/
+  images/         real image files, organised by kind
+  _redirects      SPA fallback for Netlify
+  __forms.html    static copy of the contact form, for Netlify form detection
+```
+
+### Three conventions worth knowing
+
+**One array of events, filtered by status.** There is no separate "past events"
+list. `status: 'upcoming'` renders on `/events`, `status: 'completed'` renders
+on `/archive`, `status: 'cancelled'` renders nowhere. Flipping one field moves
+an event between pages. `/events/:slug` and `/archive/:slug` are the same
+component, `EventDetailView`, branching on status.
+
+**Read data only through `src/lib/selectors.ts`.** Rules like "unpublished
+events never render" are written once there, so a new page cannot forget them.
+
+**Optional sections render conditionally, never emptily.** Past Associations,
+Speakers, Prizes, Winners, Agenda, Resources, Event Partners and the timeline
+all disappear when they have no data. A section that gracefully vanishes is
+invisible. One that says "coming soon" three times reads as abandoned. This is
+why `src/data/sponsors.ts` ships an empty array rather than placeholder logos.
+
+---
+
+## Placeholder discipline
+
+The site is populated with placeholder content so the layout can be reviewed at
+realistic text volume. Two kinds, and the difference matters:
+
+**Lorem ipsum** fills every paragraph, summary, name and title. It is obviously
+fake, so it cannot ship by accident.
+
+**`[UPPERCASE_IN_BRACKETS]` tokens** are left wherever a fake value would look
+plausible: numbers, years, email addresses and URLs. A made up `47 Events
+Conducted` reads as a real answer and survives review. `[XX]` does not.
+
+Unfilled contact tokens render as plain grey text rather than as links, so the
+site cannot ship a link pointing at a literal bracket string.
+
+---
+
+## Pre-launch checklist
+
+1. **Search the repository for `[` and confirm there are no results outside
+   code.** This is the launch checklist. Every remaining bracket is an unfilled
+   token.
+2. **Search the repository for `ipsum`.** Every result is a paragraph nobody has
+   written yet. Must be empty.
+3. Fill `TOKENS` in `src/data/club.ts`: club email, Instagram, LinkedIn,
+   founding year, tagline, faculty advisor.
+4. Replace or delete the stats on the Home page and the metrics on the Sponsors
+   page. Delete any figure the club cannot substantiate. Do not guess.
+5. Replace the meta description in `index.html` and in `src/components/SEO.tsx`
+   with a real 150 to 160 character description.
+6. Add `public/images/og/default-og.jpg` at 1200 x 630, the image shown when a
+   link is shared.
+7. Add the real logo. Replace the contents of `src/components/Logo.tsx`, keeping
+   the outer sizing.
+8. Replace the map placeholder on the Contact page with the commented out
+   iframe directly above it.
+9. Confirm the club's actual verticals and office bearer titles. Delete any
+   that do not exist.
+10. Check every page at 375px, 768px and 1440px.
+11. Submit the contact form once on the deployed site and confirm it lands in
+    the Netlify dashboard under Forms. Turn on a form notification, or nobody
+    will see the submissions.
+
+---
+
+## Responsive behaviour
+
+Mobile first throughout. Breakpoints in use:
+
+| | Width | Layout shift |
+|---|---|---|
+| base | 320px+ | Single column, stacked full width buttons |
+| `xs` | 420px | Buttons go inline, empty state actions sit side by side |
+| `sm` | 640px | Two column card grids, speaker cards become vertical |
+| `md` | 768px | Three column board grid |
+| `lg` | 1024px | Desktop navigation replaces the hamburger, three and four column grids, two column page layouts |
+
+Specific decisions worth not undoing:
+
+- **The hero does not use a 21:9 box.** At 21:9 a 375px phone gets a 160px
+  strip. The image sits absolutely behind the content and the copy sets the
+  height.
+- **Filter rows scroll sideways below `sm`** rather than wrapping. Five type
+  filters would otherwise wrap to three lines and push results off screen.
+- **Every image slot has a locked aspect ratio**, so dropping in real
+  photography later cannot shift any layout.
+- **Touch targets are at least 44px** on filters, the lightbox controls and the
+  menu button.
+- **Type scales fluidly** through `clamp()` in `tailwind.config.js` rather than
+  stepping at breakpoints.
+- The page body never scrolls horizontally at any width.
+
+Dark mode is deliberately not built. `darkMode` is disabled in the Tailwind
+config so it cannot be half implemented by accident.
+
+---
+
+## Rebranding
+
+The entire palette is CSS custom properties in `src/index.css`. To change the
+club accent colour, edit `--accent` and `--accent-foreground` under `:root`.
+Nothing else needs touching, because `tailwind.config.js` maps every colour
+utility back to those variables.
+
+Typefaces are set in `tailwind.config.js` under `fontFamily`, loaded from
+Google Fonts at the top of `src/index.css`. Currently Fraunces for headings and
+Public Sans for body.
+
+---
+
+## Deploying
+
+Connected to Netlify. Pushing to `main` builds and deploys automatically.
+Build settings live in `netlify.toml`, so there is nothing to configure in the
+Netlify dashboard.
+
+Two files matter for deployment and are easy to delete by accident:
+
+- `public/_redirects` sends every route to `index.html`, so a hard refresh on
+  `/archive/gallery` works instead of 404ing.
+- `public/__forms.html` is a static copy of the contact form. Netlify detects
+  forms by parsing HTML at build time and cannot see markup React renders at
+  runtime. **If you change a field in `src/pages/Contact.tsx`, make the same
+  change here** or that field will be silently dropped from submissions.

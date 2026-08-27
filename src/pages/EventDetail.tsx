@@ -1,6 +1,27 @@
-import { PageHeader } from '@/components/PageHeader';
+import { Navigate, useParams } from 'react-router-dom';
 
-/* STAGE 1 STUB. Real content lands in a later stage. */
+import { EventDetailView } from '@/components/EventDetailView';
+import { getEventBySlug } from '@/lib/selectors';
+
+/*
+ * /events/:slug
+ *
+ * An unknown slug falls through to the 404. A slug that exists but has already
+ * happened redirects to its archive page rather than 404ing, so links shared
+ * before an event stay good afterwards.
+ */
 export default function EventDetail() {
-  return <PageHeader title="Event Detail" subtitle="Stage 1 stub." />;
+  const { slug } = useParams<{ slug: string }>();
+  const event = slug ? getEventBySlug(slug) : undefined;
+
+  if (!event) return <Navigate to="/404" replace />;
+
+  if (event.status === 'completed') {
+    return <Navigate to={'/archive/' + event.slug} replace />;
+  }
+
+  /* Cancelled events are not published anywhere. */
+  if (event.status === 'cancelled') return <Navigate to="/404" replace />;
+
+  return <EventDetailView event={event} />;
 }
