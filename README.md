@@ -105,12 +105,24 @@ realistic text volume. Two kinds, and the difference matters:
 **Lorem ipsum** fills every paragraph, summary, name and title. It is obviously
 fake, so it cannot ship by accident.
 
-**`[UPPERCASE_IN_BRACKETS]` tokens** are left wherever a fake value would look
-plausible: numbers, years, email addresses and URLs. A made up `47 Events
-Conducted` reads as a real answer and survives review. `[XX]` does not.
+**`[UPPERCASE_IN_BRACKETS]` tokens** are left wherever a fake value would be a
+dead end rather than merely wrong, currently the club email address. Unfilled
+contact tokens render as plain grey text rather than as links, so the site
+cannot ship a link pointing at a literal bracket string.
 
-Unfilled contact tokens render as plain grey text rather than as links, so the
-site cannot ship a link pointing at a literal bracket string.
+**Provisional statistics** are the third kind, and the most dangerous. The
+figures on the Home and Sponsors pages are invented placeholders. They are
+plausible and mutually consistent, which is exactly the problem: unlike the
+Latin they do not look fake, so they can ship unnoticed. Every one carries
+`verified: false`, which is a searchable list of what still needs checking.
+
+| | Search for | Meaning |
+|---|---|---|
+| Prose | `ipsum` | Nobody has written this yet |
+| Figures | `verified: false` | Nobody has checked this against records |
+| Tokens | `[` | Nobody has filled this in |
+
+All three must come back empty before launch.
 
 ---
 
@@ -121,11 +133,13 @@ site cannot ship a link pointing at a literal bracket string.
    token.
 2. **Search the repository for `ipsum`.** Every result is a paragraph nobody has
    written yet. Must be empty.
-3. Fill the remaining `TOKENS` in `src/data/club.ts`: club email, founding year,
-   tagline, faculty advisor. The Instagram, LinkedIn and X addresses are already
-   set to the club's real accounts.
-4. Replace or delete the stats on the Home page and the metrics on the Sponsors
-   page. Delete any figure the club cannot substantiate. Do not guess.
+3. **Search the repository for `verified: false`.** Every result is an invented
+   statistic. Replace it with a real figure and flip the flag, or delete the
+   entry. Must be empty.
+4. Fill the remaining `TOKENS` in `src/data/club.ts`: club email, tagline,
+   faculty advisor. Instagram, LinkedIn and X are already the real accounts,
+   and `foundingYear` is provisional at 2021, matching the 5 Years Active
+   counter. Correct both together or the pages will disagree.
 5. Replace the meta description in `index.html` and in `src/components/SEO.tsx`
    with a real 150 to 160 character description.
 6. Add `public/images/og/default-og.jpg` at 1200 x 630, the image shown when a

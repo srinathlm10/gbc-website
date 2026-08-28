@@ -97,7 +97,7 @@ export default function Home() {
         <Section compact className="border-b border-border bg-secondary/40">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
             {STATS.map((stat) => (
-              <StatCounter key={stat.label} value={stat.value} label={stat.label} />
+              <StatCounter key={stat.label} {...stat} />
             ))}
           </dl>
         </Section>

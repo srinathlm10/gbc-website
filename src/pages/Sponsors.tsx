@@ -52,11 +52,7 @@ export default function Sponsors() {
         {PARTNER_METRICS.length > 0 && (
           <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 lg:grid-cols-4">
             {PARTNER_METRICS.map((metric) => (
-              <StatCounter
-                key={metric.label}
-                value={metric.value}
-                label={metric.label}
-              />
+              <StatCounter key={metric.label} {...metric} />
             ))}
           </dl>
         )}

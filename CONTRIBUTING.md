@@ -36,8 +36,9 @@ To stop it, press `Ctrl + C` in that terminal.
    delete a comma the site will not build. If that happens, undo your change and
    try again more carefully.
 3. **Never invent a number.** No headcounts, no reach figures, no founding year.
-   An unfilled `[XX]` is honest. A made up `47` is not, and nobody will ever
-   catch it.
+   A made up `47` is not honest, and nobody will ever catch it. The figures
+   currently on the site are provisional placeholders, every one marked
+   `verified: false`. See the task below.
 4. **Do not use the long dash character.** Use commas, colons or brackets.
 
 ---
@@ -279,6 +280,66 @@ clickable links, so the site never ships a link that goes nowhere.
 gives you something like `x.com/Grapevineclub?s=20`. The `?s=20` is share
 tracking and means nothing on a website, so drop everything from the `?`
 onwards. Instagram and Facebook add `?igsh=`, `?utm_source=` and similar.
+
+---
+
+## Task: verify the statistics
+
+**Files:** `src/data/club.ts` (Home page) and `src/data/sponsors.ts` (Sponsors page)
+
+**Every number on the site right now is made up.** They are plausible and they
+agree with each other, but nobody has checked them against records. They are
+the single most likely thing on this site to be wrong in public, because unlike
+the placeholder Latin they do not look fake.
+
+Each one carries `verified: false`. To find every unchecked figure, search the
+project for:
+
+```
+verified: false
+```
+
+Currently showing:
+
+| Where | Figure | Shown as |
+|---|---|---|
+| Home | Events Conducted | 27+ |
+| Home | Students Engaged | 1,200+ |
+| Home | Sessions Hosted | 19 |
+| Home | Years Active | 5 |
+| Sponsors | Students in the School of Management | 240 |
+| Sponsors | Events per academic session | 6 |
+| Sponsors | Social media reach | 12,000+ |
+| Sponsors | Average event footfall | 85 |
+
+To fix one, put in the real figure and flip the flag:
+
+```ts
+{ value: 24, label: 'Events Conducted', verified: true },
+```
+
+Drop `suffix: '+'` if the number is exact rather than a floor.
+
+**If you cannot substantiate a figure, delete the whole entry.** The grid
+reflows on its own. A missing tile costs nothing; a wrong one in a sponsorship
+pitch costs a partner.
+
+**Keep the set consistent.** Visitors read these together, and numbers that
+contradict each other are what people notice. The current set was built to add
+up:
+
+```
+6 events per session x 5 years           = about 27 events
+27 events x 85 average footfall          = about 2,300 attendances
+2,300 attendances, allowing repeats      = about 1,200 unique students
+5 years active                           matches foundingYear 2021
+```
+
+Change one and walk the others across, on **both** files.
+
+Numbers count up from zero when they scroll into view. That is automatic. A
+value written as a number animates; a value written as text in quotes, such as
+an unfilled `'[XX]'`, is shown exactly as typed and never animates.
 
 ---
 

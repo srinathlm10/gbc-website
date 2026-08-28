@@ -93,6 +93,26 @@ export interface Sponsor {
   isVisible: boolean;
 }
 
+/*
+ * A single figure in a stats strip, on the Home page or the Sponsors page.
+ *
+ * value is a number when the figure is known, and StatCounter counts up to it
+ * from zero. value can also be a string, which renders exactly as written and
+ * is never animated, so an unfilled [XX] token still works.
+ */
+export interface Stat {
+  value: number | string;
+  label: string;
+  /** Rendered tight against the number, for example the plus in '27+'. */
+  suffix?: string;
+  /**
+   * False marks a figure nobody has checked against records yet. It does not
+   * change what renders. It exists so the unverified figures can be listed
+   * before launch with a single search for 'verified: false'.
+   */
+  verified: boolean;
+}
+
 /* Display labels. Keep these in sync with the union types above. */
 
 export const EVENT_TYPE_LABELS: Record<EventType, string> = {

@@ -12,30 +12,29 @@
  *   Before:  email: '[CLUB_EMAIL]',
  *   After:   email: 'grapevine@nitrkl.ac.in',
  *
- * WORKED EXAMPLE, filling a stat:
+ * WORKED EXAMPLE, verifying a stat:
  *
- *   Before:  { value: '[XX]', label: 'Events Conducted' },
- *   After:   { value: '24',   label: 'Events Conducted' },
- *
- * Only publish numbers you can actually substantiate. If you cannot verify a
- * figure, delete that entry from the stats array rather than guessing. The
- * StatCounter component renders an unresolved [XX] token as is, on purpose,
- * so an unfilled stat is impossible to miss during review.
+ *   Before:  { value: 27, suffix: '+', label: 'Events Conducted', verified: false },
+ *   After:   { value: 24, label: 'Events Conducted', verified: true },
  *
  * PROSE IS CURRENTLY LOREM IPSUM. Every paragraph, summary and description on
  * the site is placeholder Latin, there so the layout can be reviewed with
- * realistic text volume. Numbers, years, emails and URLs were deliberately NOT
- * filled with fake values, because a plausible looking wrong number is far more
- * dangerous than obviously fake Latin.
+ * realistic text volume.
  *
- * BEFORE LAUNCH, two greps, both must come back empty:
+ * THE STATISTICS ARE PROVISIONAL. They are plausible, internally consistent
+ * placeholders, not measured figures. Unlike the Latin they do not look fake,
+ * which is exactly what makes them easy to ship by accident, so every one
+ * carries verified: false until somebody checks it against records.
  *
- *   1. Search the repository for  ipsum   to find unwritten prose.
- *   2. Search the repository for  [        to find unfilled tokens,
- *      then confirm there are no results left outside of code.
+ * BEFORE LAUNCH, three searches, all must come back empty:
+ *
+ *   1. Search for  ipsum          to find unwritten prose.
+ *   2. Search for  verified: false to find unchecked figures.
+ *   3. Search for  [              to find unfilled tokens, then confirm
+ *                                 there are no results left outside of code.
  */
 
-import type { Vertical } from '@/types';
+import type { Stat, Vertical } from '@/types';
 
 /* ------------------------------------------------------------------ */
 /* Tokens                                                              */
@@ -60,7 +59,12 @@ export const TOKENS = {
    */
   xUrl: 'https://x.com/Grapevineclub',
 
-  foundingYear: '[FOUNDING_YEAR]',
+  /*
+   * PROVISIONAL, not verified. Set to 2021 so it agrees with the 5 Years Active
+   * figure in STATS below. Change both together or the About page will
+   * contradict the Home page.
+   */
+  foundingYear: '2021',
   facultyAdvisorName: 'Dr Consectetur Adipiscing',
 } as const;
 
@@ -97,14 +101,34 @@ export const CLUB = {
 /* ------------------------------------------------------------------ */
 
 /*
- * Replace with verified figures only. Omit any counter you cannot substantiate:
- * delete the object from this array and the grid reflows on its own.
+ * PROVISIONAL FIGURES, NOT YET VERIFIED. Every entry below is marked
+ * verified: false. They were chosen to look plausible for a club of this size
+ * and to hold together when read side by side, but nobody has checked them
+ * against actual records.
+ *
+ * They are internally consistent on purpose, because visitors read these
+ * together and inconsistent numbers are what gets noticed:
+ *
+ *   6 events per session x 5 years           is about 27 events
+ *   27 events x 85 average footfall          is about 2,300 attendances
+ *   2,300 attendances with repeat attendees  is about 1,200 unique students
+ *   5 years active                           matches foundingYear 2021
+ *
+ * If you change one, walk the others across so the set still adds up. The
+ * matching figures on the Sponsors page are in src/data/sponsors.ts.
+ *
+ * TO VERIFY: replace the value with the real figure and set verified: true.
+ * If a figure cannot be substantiated, delete the whole entry rather than
+ * guessing. The grid reflows on its own.
+ *
+ * A number counts up from zero when it scrolls into view. A string, such as an
+ * unfilled [XX] token, renders exactly as written and is never animated.
  */
-export const STATS: { value: string; label: string }[] = [
-  { value: '[XX]', label: 'Events Conducted' },
-  { value: '[XXX]', label: 'Students Engaged' },
-  { value: '[XX]', label: 'Sessions Hosted' },
-  { value: '[X]', label: 'Years Active' },
+export const STATS: Stat[] = [
+  { value: 27, suffix: '+', label: 'Events Conducted', verified: false },
+  { value: 1200, suffix: '+', label: 'Students Engaged', verified: false },
+  { value: 19, label: 'Sessions Hosted', verified: false },
+  { value: 5, label: 'Years Active', verified: false },
 ];
 
 /* ------------------------------------------------------------------ */

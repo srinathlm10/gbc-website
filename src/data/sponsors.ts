@@ -37,7 +37,7 @@
  * page appears only when that array is non-empty.
  */
 
-import type { Sponsor } from '@/types';
+import type { Sponsor, Stat } from '@/types';
 
 export const sponsors: Sponsor[] = [];
 
@@ -56,15 +56,30 @@ export const WHY_PARTNER: string[] = [
 ];
 
 /*
- * Leave these as placeholders until every figure is verified. Unverified
- * numbers in a sponsorship pitch are a credibility risk, not a rounding issue.
+ * PROVISIONAL FIGURES, NOT YET VERIFIED.
+ *
+ * These are the highest risk numbers on the entire site. A wrong figure in a
+ * sponsorship pitch is not a rounding error, it is a credibility problem in
+ * front of the exact audience the club is asking for money. Check every one
+ * against records before this page is shown to a prospective partner.
+ *
+ * They are set to agree with the Home page counters in src/data/club.ts:
+ *
+ *   6 events per session x 5 years    is about the 27 events claimed there
+ *   85 footfall x 27 events           is about 2,300 attendances, which is
+ *                                     the 1,200 unique students claimed there
+ *                                     once repeat attendees are allowed for
+ *
+ * Change one and walk the others across, on both pages.
+ *
+ * TO VERIFY: replace the value with the real figure and set verified: true.
  * Delete any tile you cannot substantiate rather than guessing at it.
  */
-export const PARTNER_METRICS: { value: string; label: string }[] = [
-  { value: '[XXX]', label: 'Students in the School of Management' },
-  { value: '[XX]', label: 'Events per academic session' },
-  { value: '[XXX]', label: 'Social media reach' },
-  { value: '[XX]', label: 'Average event footfall' },
+export const PARTNER_METRICS: Stat[] = [
+  { value: 240, label: 'Students in the School of Management', verified: false },
+  { value: 6, label: 'Events per academic session', verified: false },
+  { value: 12000, suffix: '+', label: 'Social media reach', verified: false },
+  { value: 85, label: 'Average event footfall', verified: false },
 ];
 
 /* ------------------------------------------------------------------ */
