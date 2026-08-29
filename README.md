@@ -144,8 +144,8 @@ All three must come back empty before launch.
    with a real 150 to 160 character description.
 6. Add `public/images/og/default-og.jpg` at 1200 x 630, the image shown when a
    link is shared.
-7. Add the real logo. Replace the contents of `src/components/Logo.tsx`, keeping
-   the outer sizing.
+7. ~~Add the real logo.~~ Done. The gem mark is wired into
+   `src/components/Logo.tsx` and the favicon. See Logo assets below.
 8. Replace the map placeholder on the Contact page with the commented out
    iframe directly above it.
 9. Confirm the club's actual verticals and office bearer titles. Delete any
@@ -184,8 +184,67 @@ Specific decisions worth not undoing:
   stepping at breakpoints.
 - The page body never scrolls horizontally at any width.
 
-Dark mode is deliberately not built. `darkMode` is disabled in the Tailwind
-config so it cannot be half implemented by accident.
+---
+
+## Dark mode
+
+The site ships light and dark themes, with a toggle in the navigation. It
+starts in whichever theme the visitor's operating system is set to.
+
+**No flash on load.** A small inline script in `index.html` sets the theme
+class before the browser paints. Doing this in React instead would run it after
+hydration, which is exactly when a white flash appears. That script must stay
+inline and must not wait on the bundle.
+
+**The choice is not remembered across a hard refresh.** Rule 2 forbids browser
+storage, so there is nowhere to keep it. A manual choice survives clicking
+around the site, because that is all client side routing, but a reload drops
+back to the operating system preference. Most people never touch a theme
+toggle, so for them the site already matches their machine every visit. To make
+it stick, see the two spots marked PERSISTENCE in `src/lib/theme.ts`, about four
+lines, and update the inline script to read the stored value.
+
+While the visitor has not touched the toggle, the site follows the operating
+system live. After an explicit choice it stops following, because overriding
+somebody's deliberate decision is worse than being stale.
+
+### The dark palette is not an inversion
+
+Three things are tuned by hand in `src/index.css`, and the reasons matter if
+you ever rebrand:
+
+1. **The accent lifts**, from a deep claret to a lighter rose. The light mode
+   claret is a dark colour; on a near black page it is unreadable. Links, stat
+   figures and eyebrow labels all use it.
+2. **`--accent-foreground` flips.** Light mode is a dark fill with light text.
+   Dark mode is a light fill, so text on top of it goes dark.
+3. **The greys stay warm** rather than going neutral, so the dark theme still
+   reads as the same site.
+
+### Two tokens that deliberately do not flip
+
+`--panel` and `--overlay` stay dark in both themes.
+
+The footer and the Coming Soon strip were written as `bg-foreground
+text-background`, a light theme trick: paint with the text colour to get a dark
+panel. Under a dark theme that inverts into a glaring near white footer. The
+intent was never "the opposite of the page", it was "a dark panel that anchors
+the page", so it has its own token. Same for the modal scrim, which exists to
+darken what is behind it and so cannot be derived from the foreground colour.
+
+**If you add a dark surface, use `bg-panel`, never `bg-foreground`.**
+
+### Contrast
+
+Measured in both themes. All text pairs pass WCAG AA (4.5:1); the tightest is
+the dark mode accent on cards at 5.56:1. Form control borders pass the 3:1
+non-text requirement at 3.54:1 light and 4.70:1 dark.
+
+`--input` is deliberately darker than `--border`. A form field boundary tells
+you where to click and type, so it has to meet 3:1; it previously sat at 1.40:1,
+which looked tidy and was genuinely hard to see. Decorative separators keep
+using `--border` and stay light, which is correct: WCAG's non-text rule covers
+meaningful boundaries and state indicators, not hairline dividers.
 
 ---
 
@@ -240,6 +299,60 @@ by deleting a route chunk and loading the site.
 
 **If you remove the lazy imports, remove the boundary too. If you add a lazy
 route, it is already covered.**
+
+---
+
+## Logo assets
+
+The geometric G gem mark lives in `public/images/assets/`, served at
+`/images/assets/...`. Fourteen files: tight crop and square framing, each in
+solid black and solid white, all transparent, SVG plus PNG at 1024, 512, 256
+and 128.
+
+They are in `public/` because that is the only folder Vite serves. A copy kept
+at the repository root would not be reachable from the site at all.
+
+### Which file
+
+| Need | File |
+|---|---|
+| Anything that renders SVG | `grapevine-logo-{black,white}.svg` (tight crop) |
+| Raster: favicon, email, slides | the PNG at or just above display size, 2x for retina |
+| A square canvas is required | the `-square` variants |
+
+### Rules the code enforces
+
+- **Two colorways only.** Black on light grounds, white on dark. Never
+  recoloured, rotated, outlined, or given a gradient or shadow.
+- **Height is set, width scales.** The mark is never stretched into a fixed box.
+  It renders at 28px, comfortably above the 14px floor below which the inner
+  spiral fills in.
+- **Clear space** of at least 25 percent of the mark height. At 28px that is
+  7px; the gap to the wordmark is 10px.
+
+### The colorway swap does NOT use prefers-color-scheme
+
+The brand sheet suggests `@media (prefers-color-scheme: dark)`. That is wrong
+for this site and would ship a visible bug.
+
+Dark mode here is driven by a `dark` class set by the theme toggle, not by the
+media query alone. A visitor on a light operating system who clicks the toggle
+would keep the media query's light branch and get the **black mark on a dark
+page**: invisible, and a direct breach of the colorway rule.
+
+The swap therefore keys off the same `dark` class as everything else, via
+Tailwind's `dark:` variant.
+
+**The footer is the case that proves it.** That panel is dark in *both* themes,
+so it always takes the white mark, even in light mode. A media query would get
+that backwards. `<Logo inverted />` handles it and deliberately does not follow
+the theme.
+
+### Alt text
+
+The mark beside the wordmark is decorative, `alt=""`, because the wordmark
+already reads "Grapevine" and a screen reader would otherwise say it twice.
+`<Logo markOnly />` gives the mark a real `alt` for use on its own.
 
 ---
 

@@ -1,6 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: [],
+  /*
+   * Class based, driven by a `dark` class on <html>. The class is set before
+   * first paint by the inline script in index.html, so there is no flash of the
+   * wrong theme, and toggled at runtime by src/lib/theme.ts.
+   */
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     container: {
@@ -55,6 +60,17 @@ export default {
           DEFAULT: 'hsl(var(--popover))',
           foreground: 'hsl(var(--popover-foreground))',
         },
+        /*
+         * Deliberately does not flip between themes. Used for the footer and
+         * the Coming Soon strip, which are meant to be dark panels rather than
+         * "the inverse of whatever the page is". See the note in index.css.
+         */
+        panel: {
+          DEFAULT: 'hsl(var(--panel))',
+          foreground: 'hsl(var(--panel-foreground))',
+        },
+        /* Modal scrim. Always dark, in both themes. */
+        overlay: 'hsl(var(--overlay))',
       },
       borderRadius: {
         lg: 'var(--radius)',

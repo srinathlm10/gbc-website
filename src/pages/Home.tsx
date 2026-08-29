@@ -230,13 +230,13 @@ export default function Home() {
       {/* ---------------------------------------------------------- */}
       {/* 1.7 Coming Soon strip                                       */}
       {/* ---------------------------------------------------------- */}
-      <Section compact className="border-t border-border bg-foreground text-background">
+      <Section compact className="border-t border-border bg-panel text-panel-foreground">
         <div className="flex flex-col gap-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-background/50">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-panel-foreground/50">
             Coming Soon
           </p>
-          <h2 className="text-display-md text-background">Grapevine Insights</h2>
-          <p className="max-w-prose leading-relaxed text-background/70">
+          <h2 className="text-display-md text-panel-foreground">Grapevine Insights</h2>
+          <p className="max-w-prose leading-relaxed text-panel-foreground/70">
             Commentary, event recaps and member writing on business and management.
             Launching soon.
           </p>

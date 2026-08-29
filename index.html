@@ -5,6 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!--
+      FAVICON
+
+      The mark has no background plate, so a single colorway would disappear
+      against half the browser chrome out there. Browsers that support the
+      media attribute on a link pick the colorway that suits their own theme:
+      the black mark against light chrome, the white mark against dark.
+
+      The 128px PNG is the fallback for anything that cannot render an SVG
+      favicon, and for pinned tabs and home screen shortcuts.
+    -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/images/assets/grapevine-logo-black.svg"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/images/assets/grapevine-logo-white.svg"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="alternate icon"
+      type="image/png"
+      sizes="142x128"
+      href="/images/assets/grapevine-logo-black-128.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/images/assets/grapevine-logo-black-1024-square.png"
+    />
+
+    <!--
       These defaults are what a crawler sees before React runs. The SEO
       component then rewrites them per route once the app mounts.
     -->
@@ -25,6 +59,32 @@
     />
     <meta property="og:image" content="/images/og/default-og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      THEME, APPLIED BEFORE FIRST PAINT
+
+      This runs synchronously in the head, before the browser paints anything,
+      so a visitor whose system is set to dark never sees a white page flash
+      first. Doing this in React instead would put it after hydration, which is
+      exactly when the flash happens.
+
+      Deliberately inline and dependency free. It must not wait on the bundle.
+
+      No storage is read, per rule 2 of the project, so this always follows the
+      operating system. If persistence is ever added, read the stored value here
+      and fall back to the media query. See src/lib/theme.ts.
+    -->
+    <script>
+      (function () {
+        try {
+          var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {
+          /* Older browser with no matchMedia. Light is the safe default. */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

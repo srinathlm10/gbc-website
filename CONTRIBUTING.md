@@ -366,6 +366,7 @@ is `null` there is no button, because there is no file.
 | Sponsor logo | any | height 60px, SVG preferred | `public/images/sponsors/` |
 | Hero background | 21:9 | 1920 x 823 | `public/images/hero/` |
 | Social preview | 1.91:1 | 1200 x 630 | `public/images/og/` |
+| Club logo | fixed | already supplied, do not edit | `public/images/assets/` |
 
 Compress before uploading. A 4MB photograph will make the page slow on a phone
 on campus wifi. [Squoosh](https://squoosh.app) is free and needs no account.

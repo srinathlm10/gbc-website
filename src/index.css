@@ -9,11 +9,26 @@
    * Grapevine design tokens.
    *
    * REBRANDING: to change the club accent colour, edit --accent and
-   * --accent-foreground below. Nothing else needs to be touched, because
-   * tailwind.config.js maps every colour utility back to these variables.
+   * --accent-foreground in BOTH blocks below, :root and .dark. The accent has
+   * to differ between them: a colour with enough contrast on a near white page
+   * is almost never readable on a near black one.
    *
    * Values are raw HSL channels (no hsl() wrapper) so Tailwind can compose
    * them with opacity modifiers, for example bg-accent/10.
+   *
+   * TWO TOKENS THAT DO NOT FLIP
+   *
+   * --panel and --overlay stay dark in both themes, on purpose.
+   *
+   * The footer and the Coming Soon strip were originally written as
+   * `bg-foreground text-background`, which is a light theme trick: paint with
+   * the text colour to get a dark panel. Under a dark theme that inverts and
+   * produces a glaring near white footer at the bottom of a dark page. The
+   * design intent was never "the opposite of the page", it was "a dark panel
+   * that anchors the page", so it gets its own token and keeps being dark.
+   *
+   * Same reasoning for --overlay behind modals. A scrim exists to darken what
+   * is behind it, so it cannot be derived from the foreground colour.
    */
   :root {
     /* Warm off white page ground */
@@ -45,10 +60,83 @@
     --destructive-foreground: 40 33% 97%;
 
     --border: 32 16% 86%;
-    --input: 32 16% 84%;
+    /*
+     * Darker than --border on purpose. A form field boundary tells you where to
+     * click and type, so WCAG 1.4.11 wants 3:1 against its own fill. The old
+     * value sat at 1.40:1, which looked tidy and was genuinely hard to see.
+     * Decorative separators keep using --border and stay light.
+     */
+    --input: 28 13% 52%;
     --ring: 344 62% 26%;
 
+    /* Dark anchoring panel: footer, Coming Soon strip. Dark in both themes. */
+    --panel: 20 14% 10%;
+    --panel-foreground: 40 33% 97%;
+    /* Modal scrim. Dark in both themes. */
+    --overlay: 20 14% 4%;
+
     --radius: 0.375rem;
+  }
+
+  /*
+   * DARK THEME
+   *
+   * Not a mechanical inversion. Three things are tuned by hand:
+   *
+   * 1. The accent lifts from a deep claret to a lighter rose. The original
+   *    344 62% 26% is a dark colour, and dark on dark is unreadable. Links,
+   *    stat figures and eyebrow labels all use it, so it has to carry contrast
+   *    against the page rather than sink into it.
+   *
+   * 2. accent-foreground flips to near black. In light mode the accent is a
+   *    dark fill carrying light text; in dark mode it is a light fill, so the
+   *    text on top of it has to go dark or the button reads as a smudge.
+   *
+   * 3. Everything stays warm. The greys keep a low hue value rather than
+   *    going to pure neutral, so the dark theme still feels like the same
+   *    site as the warm off white one and not like a different product.
+   */
+  .dark {
+    --background: 20 14% 8%;
+    --foreground: 40 22% 92%;
+
+    /* Cards lift slightly off the page rather than sinking into it. */
+    --card: 20 12% 11%;
+    --card-foreground: 40 22% 92%;
+
+    --popover: 20 12% 12%;
+    --popover-foreground: 40 22% 92%;
+
+    /* Primary inverts: light fill, dark text. */
+    --primary: 40 22% 92%;
+    --primary-foreground: 20 14% 10%;
+
+    --secondary: 20 10% 16%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 20 10% 15%;
+    --muted-foreground: 30 8% 64%;
+
+    /* THE ACCENT, lifted for a dark ground. See note 1 above. */
+    --accent: 344 68% 66%;
+    --accent-foreground: 20 14% 8%;
+
+    --destructive: 0 62% 58%;
+    --destructive-foreground: 20 14% 8%;
+
+    --border: 26 8% 20%;
+    /* Same reasoning as light mode, lifted instead of darkened. Was 1.73:1. */
+    --input: 28 10% 52%;
+    --ring: 344 68% 66%;
+
+    /*
+     * The panel can no longer be darker than the page, so it becomes a raised
+     * surface instead. Its own border is what separates it from the content
+     * above, since the tone difference alone is too subtle at this end.
+     */
+    --panel: 20 12% 12%;
+    --panel-foreground: 40 22% 92%;
+    --overlay: 20 14% 2%;
   }
 
   * {

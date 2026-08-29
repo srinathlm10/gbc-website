@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
 import { Logo } from '@/components/Logo';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
@@ -81,39 +82,48 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* Mobile navigation */}
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
-            aria-label="Open menu"
-          >
-            <Menu className="h-6 w-6" />
-          </SheetTrigger>
-          <SheetContent side="full" className="flex flex-col">
-            <SheetTitle className="sr-only">Menu</SheetTitle>
-            <div className="container flex h-20 items-center">
-              <Logo />
-            </div>
-            <ul className="container flex flex-1 flex-col justify-center gap-1 pb-20">
-              {NAV_LINKS.map((link) => (
-                <li key={link.to}>
-                  <NavLink
-                    to={link.to}
-                    end={link.to === '/'}
-                    className={({ isActive }) =>
-                      cn(
-                        'block py-3 font-display text-3xl font-semibold transition-colors',
-                        isActive ? 'text-accent' : 'text-foreground hover:text-accent',
-                      )
-                    }
-                  >
-                    {link.label}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </SheetContent>
-        </Sheet>
+        {/*
+          The theme toggle sits OUTSIDE the mobile menu, next to the hamburger,
+          so switching theme on a phone does not mean opening a full screen
+          overlay first. It is a one tap control either way.
+        */}
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+
+          {/* Mobile navigation */}
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="h-6 w-6" />
+            </SheetTrigger>
+            <SheetContent side="full" className="flex flex-col bg-background">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <div className="container flex h-20 items-center">
+                <Logo />
+              </div>
+              <ul className="container flex flex-1 flex-col justify-center gap-1 pb-20">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.to}>
+                    <NavLink
+                      to={link.to}
+                      end={link.to === '/'}
+                      className={({ isActive }) =>
+                        cn(
+                          'block py-3 font-display text-3xl font-semibold transition-colors',
+                          isActive ? 'text-accent' : 'text-foreground hover:text-accent',
+                        )
+                      }
+                    >
+                      {link.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </SheetContent>
+          </Sheet>
+        </div>
       </nav>
     </header>
   );
